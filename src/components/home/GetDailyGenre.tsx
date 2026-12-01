@@ -28,7 +28,7 @@ export function GetDailyGenre() {
         return null; // 저장된 게 없으면 null
     });
 
-    const { data: genreList, error } = useQuery({
+    const { data: genreList } = useQuery({
         queryKey: ['genres'],
         queryFn: getAllGenre,
         staleTime: 1000 * 60 * 60 * 24,
