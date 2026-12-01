@@ -1,5 +1,5 @@
 import Dashboard from "@/components/home/Dashboard";
-import Mood from "@/components/home/Genre";
+import Genre from "@/components/home/Genre";
 import NewRelease from "@/components/home/NewRelease";
 import Record from "@/components/home/Record";
 import Chart from "@/components/home/Chart";
@@ -13,7 +13,7 @@ export default async function Home() {
       <div className='header'>Zizi !</div>
       <div className="home-container">
         <Dashboard/>
-        <Mood/>
+        <Genre/>
         <NewRelease/>
         <Record/>
         <Chart/>

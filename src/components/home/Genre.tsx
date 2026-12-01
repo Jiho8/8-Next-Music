@@ -1,11 +1,10 @@
 'use client';
-
 import GetDailyGenre from './GetDailyGenre';
 import 'swiper/css'; // 기본 스타일
 
 function Genre() {
-  const { dailyGenre } = GetDailyGenre(); // 오늘의 무드를 결정하는 함수 불러오기
-  
+  const { dailyGenre } = GetDailyGenre();
+
   return (
     <div className="mood-container">
       <span>today is...</span>

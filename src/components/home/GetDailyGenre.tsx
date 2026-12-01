@@ -34,23 +34,52 @@ export function GetDailyGenre() {
         staleTime: 1000 * 60 * 60 * 24,
     });
 
-    useEffect(()=>{
-        // 이미 초기값으로 dailyGenre가 설정되었다면 추가 로직 수행 안 함
-        if (dailyGenre) return; 
+    // useEffect(()=>{
+    //     // 이미 초기값으로 dailyGenre가 설정되었다면 추가 로직 수행 안 함
+    //     if (dailyGenre) return; 
 
-        // API에서 장르 리스트가 오면 그때 랜덤으로 뽑아서 세팅
-        if (genreList && genreList.length > 0) {
-        const rand = genreList[Math.floor(Math.random() * genreList.length)];
-            setDailyGenre(rand);
-            localStorage.setItem('dailyGenre', JSON.stringify(rand));
-            localStorage.setItem('dailyGenreDate', today);
-        } 
-        else if (error) {
-        // API 에러 시 기본값 세팅
-        const fallback = { id: "132", name: "Pop" };
-        setDailyGenre(fallback);
+    //     // API에서 장르 리스트가 오면 그때 랜덤으로 뽑아서 세팅
+    //     if (genreList && genreList.length > 0) {
+    //     const rand = genreList[Math.floor(Math.random() * genreList.length)];
+    //         setDailyGenre(rand);
+    //         localStorage.setItem('dailyGenre', JSON.stringify(rand));
+    //         localStorage.setItem('dailyGenreDate', today);
+    //     } 
+    //     else if (error) {
+    //     // API 에러 시 기본값 세팅
+    //     const fallback = { id: "132", name: "Pop" };
+    //     setDailyGenre(fallback);
+    //     }
+    // },[genreList, today, dailyGenre, error]);
+
+    useEffect(() => {
+        if (!genreList || genreList.length === 0) return;
+
+        const today = new Date().toDateString();
+
+        const saved = localStorage.getItem('dailyGenre');
+        const savedDate = localStorage.getItem('dailyGenreDate');
+
+        // 오늘 저장된 장르가 있으면 사용
+        if (saved && savedDate === today) {
+            try {
+                setDailyGenre(JSON.parse(saved));
+                return;
+            } catch {
+                localStorage.removeItem('dailyGenre');
+            }
         }
-    },[genreList, today, dailyGenre, error]);
+
+        // 오늘 장르가 없으면 새로 선정
+        const rand = genreList[
+            Math.floor(Math.random() * genreList.length)
+        ];
+
+        localStorage.setItem('dailyGenre', JSON.stringify(rand));
+        localStorage.setItem('dailyGenreDate', today);
+        setDailyGenre(rand);
+
+    }, [genreList]);
 
     return { dailyGenre };
 }

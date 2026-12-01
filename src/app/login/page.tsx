@@ -37,7 +37,7 @@ function Page() {
     });
 
     if (result?.error) {
-      console.log('로그인 실패');
+      console.log('로그인에 실패했어요 ! :-(');
       return;
     }
 
